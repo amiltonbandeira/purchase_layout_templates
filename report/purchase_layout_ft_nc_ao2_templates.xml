@@ -85,7 +85,7 @@
                         <div style="font-size:8pt;"><t t-out="doc.user_id.name or '---'"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Referência Documento Fornecedor:</div>
+                        <div style="font-size:7pt;font-weight:bold;color:#333;">Referência Fornecedor:</div>
                         <div style="font-size:8pt;"><t t-out="doc.partner_ref or '---'"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
