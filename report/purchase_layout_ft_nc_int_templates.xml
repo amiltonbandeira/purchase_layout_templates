@@ -96,7 +96,6 @@
             <table style="border-collapse:collapse;width:100%;">
                 <thead>
                     <tr>
-                        <th style="width:14%;border-top:1px solid #000;border-bottom:2px solid #000;padding:4px 3px;font-weight:bold;text-align:left;font-size:8pt;">Suppliers Code</th>
                         <th style="width:14%;border-top:1px solid #000;border-bottom:2px solid #000;padding:4px 3px;font-weight:bold;text-align:left;font-size:8pt;">Reference</th>
                         <th style="width:38%;border-top:1px solid #000;border-bottom:2px solid #000;padding:4px 3px;font-weight:bold;text-align:left;font-size:8pt;">Description</th>
                         <th style="width:8%;border-top:1px solid #000;border-bottom:2px solid #000;padding:4px 3px;font-weight:bold;text-align:right;font-size:8pt;">Qty.</th>
@@ -108,9 +107,6 @@
                 <tbody>
                     <t t-foreach="lines" t-as="line">
                         <tr>
-                            <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;">
-                                <t t-out="line.imported_default_code if 'imported_default_code' in line._fields else (line.product_id.default_code or '')"/>
-                            </td>
                             <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;"><t t-out="line.product_id.default_code or ''"/></td>
                             <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;"><t t-out="line.product_id.name  or ''"/></td>
                             <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;"><t t-out="'%g' % line.product_qty"/></td>
