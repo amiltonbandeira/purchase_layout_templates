@@ -119,14 +119,26 @@
                     <t t-foreach="lines" t-as="line">
                         <tr>
                             <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;">
-                                <t t-out="line.imported_default_code if 'imported_default_code' in line._fields else (line.product_id.default_code or '')"/>
+<!--                                <t t-out="getattr(line.product_id.product_tmpl_id, 'imported_default_code', '') or ''"/>-->
                             </td>
-                            <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;"><t t-out="line.product_id.default_code or ''"/></td>
-                            <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;"><t t-out="line.name or ''"/></td>
-                            <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;"><t t-out="'%g' % line.product_qty"/></td>
-                            <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;"><t t-out="'{:,.2f}'.format(line.price_unit).replace(',','X').replace('.',',').replace('X','.')"/> <t t-out="doc.currency_id.symbol"/></td>
-                            <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;"><t t-out="', '.join(line.taxes_id.mapped('name'))"/></td>
-                            <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;"><t t-out="'{:,.2f}'.format(line.price_subtotal).replace(',','X').replace('.',',').replace('X','.')"/> <t t-out="doc.currency_id.symbol"/></td>
+                            <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;">
+                                <t t-out="line.product_id.default_code or ''"/>
+                            </td>
+                            <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;">
+                                <t t-out="line.product_id.name or ''"/>
+                            </td>
+                            <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;">
+                                <t t-out="'%g' % line.product_qty"/>
+                            </td>
+                            <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;">
+                                <t t-out="'{:,.2f}'.format(line.price_unit).replace(',','X').replace('.',',').replace('X','.')"/> <t t-out="doc.currency_id.symbol"/>
+                            </td>
+                            <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;">
+                                <t t-out="', '.join(line.taxes_id.mapped('name'))"/>
+                            </td>
+                            <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;">
+                                <t t-out="'{:,.2f}'.format(line.price_subtotal).replace(',','X').replace('.',',').replace('X','.')"/> <t t-out="doc.currency_id.symbol"/>
+                            </td>
                         </tr>
                     </t>
                     <t t-set="filled" t-value="len(lines)"/>
