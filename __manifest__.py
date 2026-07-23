@@ -13,7 +13,6 @@
         'report/purchase_layout_actions.xml',
         'report/purchase_layout_ft_nc_ao2_templates.xml',
         'report/purchase_layout_ft_nc_int_templates.xml',
-        'views/purchase_order_views.xml',
     ],
     'installable': True,
     'application': False,
