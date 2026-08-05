@@ -7,6 +7,8 @@
         <t t-set="is_rfq" t-value="doc.state in ('draft', 'sent')"/>
         <t t-set="lines" t-value="doc.order_line.filtered(lambda l: not l.display_type)"/>
 
+        <div class="article table-borderless border-0" t-att-data-oe-model="doc and doc._name" t-att-data-oe-id="doc and doc.id" style="page-break-before:avoid !important;page-break-after:avoid !important;page-break-inside:auto !important;margin:0 !important;padding:0 !important;border:none !important;display:block !important;float:none !important;" >
+
         <header class="header border-0 m-0" style="border: none;">
             <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
                 <tr>
@@ -49,7 +51,7 @@
                             <t t-else="">Purchase Order PO </t>
                             <t t-out="doc.name"/>
                         </div>
-                        <div style="font-size:9pt;font-weight:bold;color:#333;margin-top:8px;">NUP:</div>
+                        <div style="font-size:9pt;font-weight:bold;margin-top:8px;">NUP:</div>
                         <div style="font-size:8pt;font-weight:600;">559</div>
                     </td>
                     <td style="width:35%;vertical-align:top;text-align:right;font-size:8.5pt;">
@@ -70,31 +72,31 @@
             <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
                 <tr>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Purchase Representative:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Purchase Representative:</div>
                         <div style="font-size:8pt;"><t t-out="doc.user_id.name or '---'"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Our Reference:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Our Reference:</div>
                         <div style="font-size:8pt;">-</div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Supplier Reference:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Supplier Reference:</div>
                         <div style="font-size:8pt;"><t t-out="doc.partner_ref or '---'"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Emission:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Emission:</div>
                         <div style="font-size:8pt;"><t t-out="doc.date_order and doc.date_order.strftime('%Y-%m-%d') or ''"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Date:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Date:</div>
                         <div style="font-size:8pt;"><t t-out="(doc.date_approve or doc.date_order) and (doc.date_approve or doc.date_order).strftime('%Y-%m-%d') or ''"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Currency:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Currency:</div>
                         <div style="font-size:8pt;"><t t-out="doc.currency_id.name"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Supplier Nr.:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Supplier Nr.:</div>
                         <div style="font-size:8pt;"><t t-out="doc.partner_id.ref or str(doc.partner_id.id)"/></div>
                     </td>
                 </tr>
@@ -123,10 +125,10 @@
                 <tbody class="sale_tbody">
                     <t t-foreach="lines" t-as="line">
                         <tr>
-                            <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0;">
+                            <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;white-space:normal;word-break:break-word;">
                                 <t t-out="line.product_id.default_code or ''"/>
                             </td>
-                            <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0;">
+                            <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;white-space:normal;word-break:break-word;">
                                 <t t-out="line.product_id.name or ''"/>
                             </td>
                             <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;">
@@ -171,7 +173,7 @@
             </div>
             <div class="d-flex justify-content-between align-items-center" style="font-size:10px;">
                 <div>
-                    Processed by registered software nº. XXXXXXXXXXXXXXXXXXXXXX
+                    Processed by registered software nº. XXXXXXXXXXXXXXXXXXXXXX &#8212; <t t-out="doc.name"/>
                 </div>
                 <div>
                     Page <span class="page"/> of <span class="topage"/>
@@ -194,15 +196,22 @@
             </script>
         </div>
 
+        </div>
     </t>
 </template>
 
-
-<template id="layout_ecf_int">
+<template id="layout_ecf_unified">
     <t t-call="web.html_container">
         <t t-foreach="docs" t-as="doc">
-            <t t-set="doc" t-value="doc.with_context(lang='en_US')"/>
-            <t t-call="purchase_layout_templates.layout_ecf_int_document"/>
+            <t t-set="_lang" t-value="env.context.get('lang', '') or ''"/>
+            <t t-if="_lang.startswith('pt')">
+                <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang or _lang)"/>
+                <t t-call="purchase_layout_templates.layout_ecf_ao2_document"/>
+            </t>
+            <t t-else="">
+                <t t-set="doc" t-value="doc.with_context(lang='en_US')"/>
+                <t t-call="purchase_layout_templates.layout_ecf_int_document"/>
+            </t>
         </t>
     </t>
 </template>

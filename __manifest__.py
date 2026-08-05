@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Purchase Layout Templates',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'category': 'Inventory/Purchase',
     'summary': 'Purchase Layout Templates (ECF / RFQ) - AO & INT',
     'author': 'Amilton Bandeira',

@@ -20,6 +20,9 @@
         <t t-set="is_rfq" t-value="doc.state in ('draft', 'sent')"/>
         <t t-set="lines" t-value="doc.order_line.filtered(lambda l: not l.display_type)"/>
 
+        <div class="article table-borderless border-0"  t-att-data-oe-model="doc and doc._name" t-att-data-oe-id="doc and doc.id"
+             style="page-break-before:avoid !important;page-break-after:avoid !important;page-break-inside:auto !important;margin:0 !important;padding:0 !important;border:none !important;display:block !important;float:none !important;">
+
         <header class="header border-0 m-0" style="border: none;">
             <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
                 <tr>
@@ -52,7 +55,7 @@
         </header>
 
         <div class="page">
-            
+
             <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 
             <table style="width:100%;border-collapse:collapse;margin-bottom:15px;">
@@ -63,7 +66,7 @@
                             <t t-else="">Encomenda Fornecedor ECF </t>
                             <t t-out="doc.name"/>
                         </div>
-                        <div style="font-size:9pt;font-weight:bold;color:#333;margin-top:8px;">NUP:</div>
+                        <div style="font-size:9pt;font-weight:bold;margin-top:8px;">NUP:</div>
                         <div style="font-size:8pt;font-weight:600;">559</div>
                     </td>
                     <td style="width:35%;vertical-align:top;text-align:right;font-size:8.5pt;">
@@ -84,27 +87,27 @@
             <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
                 <tr>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Responsável Encomenda:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Responsável Encomenda:</div>
                         <div style="font-size:8pt;"><t t-out="doc.user_id.name or '---'"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                    <div style="font-size:7pt;font-weight:bold;color:#333;">Nossa Referência:</div>
+                    <div style="font-size:7pt;font-weight:bold;">Nossa Referência:</div>
                     <div style="font-size:8pt;">-</div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Referência Fornecedor:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Referência Fornecedor:</div>
                         <div style="font-size:8pt;"><t t-out="doc.partner_ref or '---'"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Emissão:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Emissão:</div>
                         <div style="font-size:8pt;"><t t-out="(doc.date_approve or doc.date_order) and (doc.date_approve or doc.date_order).strftime('%Y-%m-%d') or ''"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Moeda:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Moeda:</div>
                         <div style="font-size:8pt;"><t t-out="doc.currency_id.name"/></div>
                     </td>
                     <td style="padding:4px 3px;vertical-align:top;">
-                        <div style="font-size:7pt;font-weight:bold;color:#333;">Nº Fornecedor:</div>
+                        <div style="font-size:7pt;font-weight:bold;">Nº Fornecedor:</div>
                         <div style="font-size:8pt;"><t t-out="doc.partner_id.ref or str(doc.partner_id.id)"/></div>
                     </td>
                 </tr>
@@ -133,10 +136,10 @@
             <tbody class="sale_tbody">
                 <t t-foreach="lines" t-as="line">
                     <tr>
-                        <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0;">
+                        <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;white-space:normal;word-break:break-word;">
                             <t t-out="line.product_id.default_code or ''"/>
                         </td>
-                        <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0;">
+                        <td style="border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;white-space:normal;word-break:break-word;">
                             <t t-out="line.product_id.name or ''"/>
                         </td>
                         <td style="text-align:right;border-bottom:1px solid #e0e0e0;padding:4px 3px;vertical-align:middle;font-size:8pt;">
@@ -181,7 +184,7 @@
        </div>
        <div class="d-flex justify-content-between align-items-center" style="font-size:10px;">
             <div>
-                Processado por programa validado nº. XXXXXXXXXXXXXX
+                Processado por programa validado nº. XXXXXXXXXXXXXX &#8212; <t t-out="doc.name"/>
             </div>
             <div>
                 Página <span class="page"/> de <span class="topage"/>
@@ -204,6 +207,7 @@
         </script>
     </div>
 
+    </div>
     </t>
 </template>
 

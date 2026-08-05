@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-
     <record id="paperformat_purchase_layout_custom" model="report.paperformat">
         <field name="name">Purchase Layout Templates - Sem Cabeçalho Automático</field>
         <field name="default" eval="False"/>
         <field name="format">A4</field>
         <field name="orientation">Portrait</field>
         <field name="margin_top">8</field>
-        <field name="margin_bottom">40</field>
+        <field name="margin_bottom">45</field>
         <field name="margin_left">7</field>
         <field name="margin_right">7</field>
         <field name="header_line" eval="False"/>
@@ -15,28 +14,15 @@
         <field name="dpi">90</field>
     </record>
 
-    <record id="action_purchase_layout_ecf_ao2" model="ir.actions.report">
-        <field name="name">Encomenda Fornecedor ECF AO</field>
+    <record id="action_purchase_layout_ecf" model="ir.actions.report">
+        <field name="name">Encomenda Fornecedor / Purchase Order</field>
         <field name="model">purchase.order</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">purchase_layout_templates.layout_ecf_ao2</field>
-        <field name="report_file">purchase_layout_templates.layout_ecf_ao2</field>
+        <field name="report_name">purchase_layout_templates.layout_ecf_unified</field>
+        <field name="report_file">purchase_layout_templates.layout_ecf_unified</field>
         <field name="print_report_name">'Encomenda - %s' % object.name</field>
         <field name="paperformat_id" ref="purchase_layout_templates.paperformat_purchase_layout_custom"/>
         <field name="binding_model_id" ref="purchase.model_purchase_order"/>
         <field name="binding_type">report</field>
     </record>
-
-    <record id="action_purchase_layout_ecf_int" model="ir.actions.report">
-        <field name="name">Purchase Order PO INT</field>
-        <field name="model">purchase.order</field>
-        <field name="report_type">qweb-pdf</field>
-        <field name="report_name">purchase_layout_templates.layout_ecf_int</field>
-        <field name="report_file">purchase_layout_templates.layout_ecf_int</field>
-        <field name="print_report_name">'Purchase Order - %s' % object.name</field>
-        <field name="paperformat_id" ref="purchase_layout_templates.paperformat_purchase_layout_custom"/>
-        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
-        <field name="binding_type">report</field>
-    </record>
-
 </odoo>
